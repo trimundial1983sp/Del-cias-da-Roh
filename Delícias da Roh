@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Delícias da Roh – Cardápio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --marrom-escuro:#3b2417;
+      --marrom-medio:#5a3825;
+      --marrom-claro:#c2a48a;
+      --branco:#ffffff;
+    }
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{
+      font-family:'Playfair Display', serif;
+      background:var(--branco);
+      color:var(--marrom-escuro);
+      line-height:1.6;
+    }
+    header{
+      position:fixed;
+      top:0;left:0;right:0;
+      background:var(--branco);
+      border-bottom:1px solid var(--marrom-claro);
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:16px 32px;
+      z-index:1000;
+    }
+    header .logo{
+      font-size:26px;
+      font-weight:700;
+      color:var(--marrom-escuro);
+    }
+    nav a{
+      margin-left:18px;
+      text-decoration:none;
+      color:var(--marrom-medio);
+      font-size:14px;
+    }
+    nav a:hover{color:var(--marrom-escuro);}
+
+    section{
+      padding:120px 8% 80px;
+    }
+    .titulo{
+      background:var(--marrom-escuro);
+      color:var(--branco);
+      padding:40px;
+      font-size:42px;
+      margin-bottom:40px;
+      letter-spacing:1px;
+    }
+    .tabela{
+      border:1px solid var(--marrom-claro);
+      padding:24px;
+    }
+    .linha{
+      padding:12px 0;
+      border-bottom:1px dotted var(--marrom-claro);
+    }
+    .linha:last-child{border:none;}
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+      gap:24px;
+    }
+    .foto{
+      background:var(--branco);
+      border:2px solid var(--marrom-medio);
+      border-radius:16px;
+      height:200px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:var(--marrom-claro);
+      font-size:14px;
+      text-align:center;
+      padding:10px;
+    }
+    .legenda{
+      text-align:center;
+      margin-top:8px;
+      font-size:14px;
+    }
+
+    footer{
+      background:var(--branco);
+      border-top:1px solid var(--marrom-claro);
+      padding:24px;
+      text-align:center;
+      color:var(--marrom-medio);
+      font-size:14px;
+    }
+    .editavel{cursor:text;background:#fffbe6;}
+  .painel-admin{position:fixed;bottom:20px;right:20px;background:var(--marrom-escuro);color:#fff;padding:14px 18px;border-radius:14px;font-size:14px;box-shadow:0 10px 25px rgba(0,0,0,.25);z-index:2000;}
+  .painel-admin button{background:#fff;color:var(--marrom-escuro);border:none;padding:6px 10px;border-radius:8px;margin-left:6px;font-family:'Playfair Display',serif;}
+</style>
+</head>
+<body>
+<div class="painel-admin">
+  Modo edição
+  <button onclick="salvarEdicoes()">Salvar</button>
+  <button onclick="ativarEdicao()">Editar</button>
+</div>
+
+<header>
+  <div class="logo">Delícias da Roh</div>
+  <nav>
+    <a href="#bolos">Bolos</a>
+    <a href="#caseiros">Bolos Caseiros</a>
+    <a href="#pote">Bolos no Pote</a>
+    <a href="#diversos">Bolos Diversos</a>
+    <a href="#doces">Doces</a>
+    <a href="#salgados">Salgados</a>
+  </nav>
+</header>
+
+<section id="bolos">
+  <div class="titulo">Bolos</div>
+  <div class="tabela">
+    <div class="linha"><span class="editavel" data-chave="item">Sabor: ____ | Recheio: ____ | Preço: R$ ____</span></div>
+    <div class="linha"><span class="editavel" data-chave="item">Sabor: ____ | Recheio: ____ | Preço: R$ ____</span></div>
+    <div class="linha"><span class="editavel" data-chave="item">Sabor: ____ | Recheio: ____ | Preço: R$ ____</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="titulo">Nossos Bolos</div>
+  <div class="grid">
+    <div><div class="foto editavel" data-chave="foto">Foto do bolo</div><div class="legenda">Nome + Preço</div></div>
+    <div><div class="foto editavel" data-chave="foto">Foto do bolo</div><div class="legenda">Nome + Preço</div></div>
+    <div><div class="foto editavel" data-chave="foto">Foto do bolo</div><div class="legenda">Nome + Preço</div></div>
+    <div><div class="foto editavel" data-chave="foto">Foto do bolo</div><div class="legenda">Nome + Preço</div></div>
+    <div><div class="foto editavel" data-chave="foto">Foto do bolo</div><div class="legenda">Nome + Preço</div></div>
+    <div><div class="foto editavel" data-chave="foto">Foto do bolo</div><div class="legenda">Nome + Preço</div></div>
+    <div><div class="foto editavel" data-chave="foto">Foto do bolo</div><div class="legenda">Nome + Preço</div></div>
+    <div><div class="foto editavel" data-chave="foto">Foto do bolo</div><div class="legenda">Nome + Preço</div></div>
+  </div>
+</section>
+
+<section id="caseiros">
+  <div class="titulo">Bolos Caseiros</div>
+  <div class="tabela">
+    <div class="linha"><span class="editavel" data-chave="item">Sabor: ____ | Preço: R$ ____</span></div>
+    <div class="linha"><span class="editavel" data-chave="item">Sabor: ____ | Preço: R$ ____</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="titulo">Bolos Caseiros – Fotos</div>
+  <div class="grid">
+    <div><div class="foto editavel" data-chave="foto">Foto do bolo caseiro</div><div class="legenda">Nome + Preço</div></div>
+    <div><div class="foto editavel" data-chave="foto">Foto do bolo caseiro</div><div class="legenda">Nome + Preço</div></div>
+    <div><div class="foto editavel" data-chave="foto">Foto do bolo caseiro</div><div class="legenda">Nome + Preço</div></div>
+    <div><div class="foto editavel" data-chave="foto">Foto do bolo caseiro</div><div class="legenda">Nome + Preço</div></div>
+    <div><div class="foto editavel" data-chave="foto">Foto do bolo caseiro</div><div class="legenda">Nome + Preço</div></div>
+    <div><div class="foto editavel" data-chave="foto">Foto do bolo caseiro</div><div class="legenda">Nome + Preço</div></div>
+    <div><div class="foto editavel" data-chave="foto">Foto do bolo caseiro</div><div class="legenda">Nome + Preço</div></div>
+    <div><div class="foto editavel" data-chave="foto">Foto do bolo caseiro</div><div class="legenda">Nome + Preço</div></div>
+  </div>
+</section>
+
+<section id="pote">
+  <div class="titulo">Bolos no Pote</div>
+  <div class="tabela">
+    <div class="linha"><span class="editavel" data-chave="item">Sabor: ____ | Preço: R$ ____</span></div>
+    <div class="linha"><span class="editavel" data-chave="item">Sabor: ____ | Preço: R$ ____</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="titulo">Bolos no Pote – Fotos</div>
+  <div class="grid"> <!-- 8 fotos -->
+    <div><div class="foto editavel" data-chave="foto">Foto do bolo no pote</div><div class="legenda">Nome + Preço</div></div>
+    <div><div class="foto editavel" data-chave="foto">Foto do bolo no pote</div><div class="legenda">Nome + Preço</div></div>
+    <div><div class="foto editavel" data-chave="foto">Foto do bolo no pote</div><div class="legenda">Nome + Preço</div></div>
+    <div><div class="foto editavel" data-chave="foto">Foto do bolo no pote</div><div class="legenda">Nome + Preço</div></div>
+    <div><div class="foto editavel" data-chave="foto">Foto do bolo no pote</div><div class="legenda">Nome + Preço</div></div>
+    <div><div class="foto editavel" data-chave="foto">Foto do bolo no pote</div><div class="legenda">Nome + Preço</div></div>
+    <div><div class="foto editavel" data-chave="foto">Foto do bolo no pote</div><div class="legenda">Nome + Preço</div></div>
+    <div><div class="foto editavel" data-chave="foto">Foto do bolo no pote</div><div class="legenda">Nome + Preço</div></div>
+  </div>
+</section>
+
+<section id="diversos">
+  <div class="titulo">Bolos Diversos</div>
+  <div class="tabela">
+    <div class="linha"><span class="editavel" data-chave="item">Descrição: ____ | Preço: R$ ____</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="titulo">Bolos Diversos – Fotos</div>
+  <div class="grid"> <!-- 8 fotos -->
+    <div><div class="foto editavel" data-chave="foto">Foto</div><div class="legenda">Nome + Preço</div></div>
+    <div><div class="foto editavel" data-chave="foto">Foto</div><div class="legenda">Nome + Preço</div></div>
+    <div><div class="foto editavel" data-chave="foto">Foto</div><div class="legenda">Nome + Preço</div></div>
+    <div><div class="foto editavel" data-chave="foto">Foto</div><div class="legenda">Nome + Preço</div></div>
+    <div><div class="foto editavel" data-chave="foto">Foto</div><div class="legenda">Nome + Preço</div></div>
+    <div><div class="foto editavel" data-chave="foto">Foto</div><div class="legenda">Nome + Preço</div></div>
+    <div><div class="foto editavel" data-chave="foto">Foto</div><div class="legenda">Nome + Preço</div></div>
+    <div><div class="foto editavel" data-chave="foto">Foto</div><div class="legenda">Nome + Preço</div></div>
+  </div>
+</section>
+
+<section id="doces">
+  <div class="titulo">Doces Diversos</div>
+  <div class="tabela">
+    <div class="linha"><span class="editavel" data-chave="item">Doce: ____ | Preço: R$ ____</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="titulo">Doces Diversos – Fotos</div>
+  <div class="grid"> <!-- 8 fotos -->
+    <div><div class="foto editavel" data-chave="foto">Foto do doce</div><div class="legenda">Nome + Preço</div></div>
+    <div><div class="foto editavel" data-chave="foto">Foto do doce</div><div class="legenda">Nome + Preço</div></div>
+    <div><div class="foto editavel" data-chave="foto">Foto do doce</div><div class="legenda">Nome + Preço</div></div>
+    <div><div class="foto editavel" data-chave="foto">Foto do doce</div><div class="legenda">Nome + Preço</div></div>
+    <div><div class="foto editavel" data-chave="foto">Foto do doce</div><div class="legenda">Nome + Preço</div></div>
+    <div><div class="foto editavel" data-chave="foto">Foto do doce</div><div class="legenda">Nome + Preço</div></div>
+    <div><div class="foto editavel" data-chave="foto">Foto do doce</div><div class="legenda">Nome + Preço</div></div>
+    <div><div class="foto editavel" data-chave="foto">Foto do doce</div><div class="legenda">Nome + Preço</div></div>
+  </div>
+</section>
+
+<section id="salgados">
+  <div class="titulo">Salgados</div>
+  <div class="tabela">
+    <div class="linha"><span class="editavel" data-chave="item">Salgado: ____ | Preço: R$ ____</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="titulo">Salgados – Fotos</div>
+  <div class="grid"> <!-- 8 fotos -->
+    <div><div class="foto editavel" data-chave="foto">Foto do salgado</div><div class="legenda">Nome + Preço</div></div>
+    <div><div class="foto editavel" data-chave="foto">Foto do salgado</div><div class="legenda">Nome + Preço</div></div>
+    <div><div class="foto editavel" data-chave="foto">Foto do salgado</div><div class="legenda">Nome + Preço</div></div>
+    <div><div class="foto editavel" data-chave="foto">Foto do salgado</div><div class="legenda">Nome + Preço</div></div>
+    <div><div class="foto editavel" data-chave="foto">Foto do salgado</div><div class="legenda">Nome + Preço</div></div>
+    <div><div class="foto editavel" data-chave="foto">Foto do salgado</div><div class="legenda">Nome + Preço</div></div>
+    <div><div class="foto editavel" data-chave="foto">Foto do salgado</div><div class="legenda">Nome + Preço</div></div>
+    <div><div class="foto editavel" data-chave="foto">Foto do salgado</div><div class="legenda">Nome + Preço</div></div>
+  </div>
+</section>
+
+<footer>
+  Contato: (espaço editável) | Instagram: @deliciasdaroh
+</footer>
+
+<script>
+function ativarEdicao(){
+  document.querySelectorAll('.editavel').forEach(el=>{
+    el.contentEditable=true;
+    el.style.outline='2px dashed #c2a48a';
+  });
+}
+
+function salvarEdicoes(){
+  const dados=[];
+  document.querySelectorAll('.editavel').forEach((el,i)=>{
+    dados.push(el.innerHTML);
+    el.contentEditable=false;
+    el.style.outline='none';
+  });
+  localStorage.setItem('cardapioRoh',JSON.stringify(dados));
+  alert('Alterações salvas neste dispositivo ✨');
+}
+
+window.onload=()=>{
+  const salvo=localStorage.getItem('cardapioRoh');
+  if(salvo){
+    const dados=JSON.parse(salvo);
+    document.querySelectorAll('.editavel').forEach((el,i)=>{
+      if(dados[i]) el.innerHTML=dados[i];
+    });
+  }
+}
+</script>
+</body>
+</html>
